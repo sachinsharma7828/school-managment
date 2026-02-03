@@ -1,0 +1,10 @@
+{
+    "name": "management-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "start": "npx concurrently \"npm run server\" \"npm run client\"",
+        "server": "cd server && npm run dev",
+        "client": "cd client/client && npm run dev"
+    }
+}

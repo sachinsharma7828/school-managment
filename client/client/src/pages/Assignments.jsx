@@ -16,7 +16,6 @@ export default function Assignments() {
         description: "",
         subject: "",
         dueDate: "",
-        dueDate: "",
         className: "",
         assignedToStudentId: "", // ID
         studentName: "" // Name for UI

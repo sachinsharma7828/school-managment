@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../api";
+import api, { BACKEND_URL } from "../api";
 
 export default function Teachers() {
   const navigate = useNavigate();
@@ -137,7 +137,7 @@ export default function Teachers() {
                 <div className="d-flex align-items-center mb-3">
                   <div className="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4 overflow-hidden" style={{ width: '60px', height: '60px' }}>
                     {teacher.profilePicture ? (
-                      <img src={`http://localhost:5000${teacher.profilePicture}`} alt={teacher.name} className="w-100 h-100 object-fit-cover" />
+                      <img src={teacher.profilePicture.startsWith("http") ? teacher.profilePicture : `${BACKEND_URL}${teacher.profilePicture}`} alt={teacher.name} className="w-100 h-100 object-fit-cover" />
                     ) : (
                       teacher.name[0]
                     )}

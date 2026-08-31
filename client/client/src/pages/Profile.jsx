@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import api from "../api";
+import api, { BACKEND_URL } from "../api";
 
 export default function Profile() {
     const navigate = useNavigate();
@@ -143,7 +143,7 @@ export default function Profile() {
                             <div className="position-relative d-inline-block mb-4">
                                 <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-lg overflow-hidden" style={{ width: '120px', height: '120px', fontSize: '48px' }}>
                                     {userData.profilePicture ? (
-                                        <img src={`http://localhost:5000${userData.profilePicture}`} className="w-100 h-100 object-fit-cover" alt="Profile" />
+                                        <img src={userData.profilePicture.startsWith("http") ? userData.profilePicture : `${BACKEND_URL}${userData.profilePicture}`} className="w-100 h-100 object-fit-cover" alt="Profile" />
                                     ) : (
                                         userData.name[0]
                                     )}
@@ -307,7 +307,7 @@ export default function Profile() {
                                 {userData.documents && userData.documents.length > 0 ? (
                                     userData.documents.map((doc, idx) => (
                                         <div key={idx} className="col-md-6">
-                                            <a href={`http://localhost:5000${doc.url}`} target="_blank" rel="noreferrer" className="text-decoration-none">
+                                            <a href={doc.url.startsWith("http") ? doc.url : `${BACKEND_URL}${doc.url}`} target="_blank" rel="noreferrer" className="text-decoration-none">
                                                 <div className="p-3 border rounded-4 d-flex align-items-center gap-3 bg-white shadow-xs transform-hover">
                                                     <div className="bg-danger bg-opacity-10 text-danger rounded-3 p-2">
                                                         <i className="bi bi-file-earmark-pdf fs-4"></i>
